@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "lhweaponstrengthen:meteoric_iron_fragment",
+    "lhweaponstrengthen:meteoric_iron_big_fragment",
+    "lhweaponstrengthen:meteoric_iron_gravel",
+    "lhweaponstrengthen:meteoric_iron_block",
+    "lhweaponstrengthen:meteoric_iron_gem",
+    "lhweaponstrengthen:meteorite_disk",
+    "lhweaponstrengthen:meteorite_core"
+  ]
+}

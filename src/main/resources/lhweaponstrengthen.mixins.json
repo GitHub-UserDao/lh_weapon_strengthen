@@ -1,0 +1,45 @@
+{
+  "required": true,
+  "priority": 1000,
+  "minVersion": "0.8",
+  "package": "dev.lhkongyu.lhweaponstrengthen.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "lhweaponstrengthen.refmap.json",
+  "mixins": [
+    "AttributeInstanceMixin",
+    "BowTrailMixin",
+    "CrossbowTrailMixin",
+    "ItemStackMixin",
+    "LivingEntityHurtAccessor",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "TridentTrailMixin"
+  ],
+  "client": [
+    "AbstractArrowTrailAccessor",
+    "CustomItemRenderMixin",
+    "CustomItemLayerAccessor",
+    "CustomItemStateAccessor",
+    "CustomItemTextureAccessor",
+    "DustCoatingHeldItemMixin",
+    "EpicFightDustCoatingMixin",
+    "EpicFightDustTrailMixin",
+    "EpicFightCoatingItemsMixin",
+    "EpicFightOffhandInvoker",
+    "GuiDustBorderMixin",
+    "ItemDurabilityBarMixin",
+    "ItemOutlineRendererMixin",
+    "ItemTintBuffersMixin",
+    "NightfallAnimationMixin",
+    "NightfallCaptureMixin",
+    "NightfallMeshMixin",
+    "NightfallSkinnedMeshMixin",
+    "NightfallVariantMixin",
+    "OutlineFrameMixin",
+    "PlayerDustCoatingPoseMixin",
+    "TridentOutlineRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

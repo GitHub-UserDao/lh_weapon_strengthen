@@ -1,0 +1,72 @@
+[
+  {
+    "lv": 1,
+    "durability_magnification": 1.1,
+    "attack": 0.25,
+    "attack_speed": 0.02,
+    "extra_attributes": []
+  },
+  {
+    "lv": 2,
+    "durability_magnification": 1.1,
+    "attack": 0.25,
+    "attack_speed": 0.02,
+    "extra_attributes": []
+  },
+  {
+    "lv": 3,
+    "durability_magnification": 1.1,
+    "attack": 0.25,
+    "attack_speed": 0.02,
+    "extra_attributes": []
+  },
+  {
+    "lv": 4,
+    "durability_magnification": 1.25,
+    "attack": 0.5,
+    "attack_speed": 0.025,
+    "extra_attributes": []
+  },
+  {
+    "lv": 5,
+    "durability_magnification": 1.25,
+    "attack": 0.5,
+    "attack_speed": 0.025,
+    "extra_attributes": []
+  },
+  {
+    "lv": 6,
+    "durability_magnification": 1.25,
+    "attack": 0.5,
+    "attack_speed": 0.025,
+    "extra_attributes": []
+  },
+  {
+    "lv": 7,
+    "durability_magnification": 1.5,
+    "attack": 0.5,
+    "attack_speed": 0.03,
+    "extra_attributes": []
+  },
+  {
+    "lv": 8,
+    "durability_magnification": 1.5,
+    "attack": 0.5,
+    "attack_speed": 0.03,
+    "extra_attributes": []
+  },
+  {
+    "lv": 9,
+    "durability_magnification": 1.5,
+    "attack": 0.5,
+    "attack_speed": 0.03,
+    "extra_attributes": []
+  },
+  {
+    "lv": 10,
+    "durability_magnification": 2.0,
+    "attack": 1.25,
+    "attack_speed": 0.075,
+    "extra_attributes": []
+  }
+]

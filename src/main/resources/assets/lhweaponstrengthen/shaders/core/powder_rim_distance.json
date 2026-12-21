@@ -1,0 +1,10 @@
+{
+  "vertex": "lhweaponstrengthen:powder_rim_screen",
+  "fragment": "lhweaponstrengthen:powder_rim_distance",
+  "attributes": ["Position"],
+  "samplers": [{"name": "Sampler0"}],
+  "uniforms": [
+    {"name": "RegionSize", "type": "int", "count": 2, "values": [1]},
+    {"name": "SearchRadius", "type": "int", "count": 1, "values": [1]}
+  ]
+}

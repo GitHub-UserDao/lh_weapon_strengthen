@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lhweaponstrengthen:item/enchanting_dust/black_flame_dust"
+  }
+}

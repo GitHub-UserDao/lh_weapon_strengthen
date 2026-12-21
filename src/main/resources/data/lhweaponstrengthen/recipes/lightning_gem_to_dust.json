@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "lhweaponstrengthen:lightning_gem" }
+  ],
+  "result": {
+    "item": "lhweaponstrengthen:lightning_dust",
+    "count": 9
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "lv": 1,
+    "durability_magnification": 1.1,
+    "armor": 0.25,
+    "armor_toughness": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 2,
+    "durability_magnification": 1.1,
+    "armor": 0.25,
+    "armor_toughness": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 3,
+    "durability_magnification": 1.1,
+    "armor": 0.25,
+    "armor_toughness": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 4,
+    "durability_magnification": 1.25,
+    "armor": 0.5,
+    "armor_toughness": 0.3,
+    "extra_attributes": []
+  },
+  {
+    "lv": 5,
+    "durability_magnification": 1.25,
+    "armor": 0.5,
+    "armor_toughness": 0.3,
+    "extra_attributes": []
+  },
+  {
+    "lv": 6,
+    "durability_magnification": 1.25,
+    "armor": 0.5,
+    "armor_toughness": 0.3,
+    "extra_attributes": []
+  },
+  {
+    "lv": 7,
+    "durability_magnification": 1.5,
+    "armor": 0.5,
+    "armor_toughness": 0.5,
+    "extra_attributes": []
+  },
+  {
+    "lv": 8,
+    "durability_magnification": 1.5,
+    "armor": 0.5,
+    "armor_toughness": 0.5,
+    "extra_attributes": []
+  },
+  {
+    "lv": 9,
+    "durability_magnification": 1.5,
+    "armor": 0.5,
+    "armor_toughness": 0.5,
+    "extra_attributes": []
+  },
+  {
+    "lv": 10,
+    "durability_magnification": 2.0,
+    "armor": 1.25,
+    "armor_toughness": 1.0,
+    "extra_attributes": []
+  }
+]

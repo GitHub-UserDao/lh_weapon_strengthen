@@ -1,0 +1,62 @@
+[
+  {
+    "lv": 1,
+    "durability_magnification": 1.1,
+    "ranged_attack": 0.02,
+    "extra_attributes": []
+  },
+  {
+    "lv": 2,
+    "durability_magnification": 1.1,
+    "ranged_attack": 0.02,
+    "extra_attributes": []
+  },
+  {
+    "lv": 3,
+    "durability_magnification": 1.1,
+    "ranged_attack": 0.02,
+    "extra_attributes": []
+  },
+  {
+    "lv": 4,
+    "durability_magnification": 1.25,
+    "ranged_attack": 0.03,
+    "extra_attributes": []
+  },
+  {
+    "lv": 5,
+    "durability_magnification": 1.25,
+    "ranged_attack": 0.03,
+    "extra_attributes": []
+  },
+  {
+    "lv": 6,
+    "durability_magnification": 1.25,
+    "ranged_attack": 0.03,
+    "extra_attributes": []
+  },
+  {
+    "lv": 7,
+    "durability_magnification": 1.5,
+    "ranged_attack": 0.05,
+    "extra_attributes": []
+  },
+  {
+    "lv": 8,
+    "durability_magnification": 1.5,
+    "ranged_attack": 0.05,
+    "extra_attributes": []
+  },
+  {
+    "lv": 9,
+    "durability_magnification": 1.5,
+    "ranged_attack": 0.05,
+    "extra_attributes": []
+  },
+  {
+    "lv": 10,
+    "durability_magnification": 2.0,
+    "ranged_attack": 0.1,
+    "extra_attributes": []
+  }
+]

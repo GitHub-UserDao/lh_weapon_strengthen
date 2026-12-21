@@ -1,0 +1,42 @@
+{
+  "player.upgrade": {
+    "subtitle": "subtitles.lhweaponstrengthen.player.upgrade",
+    "sounds": ["lhweaponstrengthen:player/upgrade"]
+  },
+  "item.coating": {
+    "subtitle": "subtitles.lhweaponstrengthen.item.coating",
+    "sounds": ["lhweaponstrengthen:item/coating"]
+  },
+  "abnormal.poison_sustain": {
+    "subtitle": "subtitles.lhweaponstrengthen.abnormal.poison_sustain",
+    "sounds": ["lhweaponstrengthen:abnormal/poison_sustain"]
+  },
+  "abnormal.burn_sustain": {
+    "subtitle": "subtitles.lhweaponstrengthen.abnormal.burn_sustain",
+    "sounds": ["lhweaponstrengthen:abnormal/burn_sustain"]
+  },
+  "abnormal.black_flame_sustain": {
+    "subtitle": "subtitles.lhweaponstrengthen.abnormal.black_flame_sustain",
+    "sounds": ["lhweaponstrengthen:abnormal/black_flame_sustain"]
+  },
+  "abnormal.sakura_slash_sustain": {
+    "subtitle": "subtitles.lhweaponstrengthen.abnormal.sakura_slash_sustain",
+    "sounds": ["lhweaponstrengthen:abnormal/sakura_slash_sustain"]
+  },
+  "abnormal.bleed": {
+    "subtitle": "subtitles.lhweaponstrengthen.abnormal.bleed",
+    "sounds": ["lhweaponstrengthen:abnormal/bleed"]
+  },
+  "abnormal.frost": {
+    "subtitle": "subtitles.lhweaponstrengthen.abnormal.frost",
+    "sounds": ["lhweaponstrengthen:abnormal/frost"]
+  },
+  "item.soul_crush": {
+    "subtitle": "subtitles.lhweaponstrengthen.item.soul_crush",
+    "sounds": ["lhweaponstrengthen:item/soul_crush"]
+  },
+  "item.soul_crush_fail": {
+    "subtitle": "subtitles.lhweaponstrengthen.item.soul_crush_fail",
+    "sounds": ["lhweaponstrengthen:item/soul_crush_fail"]
+  }
+}

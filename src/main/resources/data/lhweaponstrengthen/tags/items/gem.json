@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "lhweaponstrengthen:flame_gem",
+    "lhweaponstrengthen:lightning_gem",
+    "lhweaponstrengthen:dark_gem",
+    "lhweaponstrengthen:blood_gem",
+    "lhweaponstrengthen:sharp_gem",
+    "lhweaponstrengthen:ice_gem",
+    "lhweaponstrengthen:poison_gem",
+    "lhweaponstrengthen:whetstone",
+    "lhweaponstrengthen:holy_gem",
+    "lhweaponstrengthen:heavy_gem",
+    "lhweaponstrengthen:soul_gem"
+  ]
+}

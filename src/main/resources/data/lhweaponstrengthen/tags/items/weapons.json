@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:axes",
+    {
+      "id": "minecraft:trident",
+      "required": false
+    },
+    {
+      "id": "lhweaponstrengthen:hammer_iron",
+      "required": false
+    },
+    {
+      "id": "lhweaponstrengthen:hammer_netherite",
+      "required": false
+    },
+    {
+      "id": "lhweaponstrengthen:hammer_ancient",
+      "required": false
+    }
+  ]
+}

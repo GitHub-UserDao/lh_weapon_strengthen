@@ -1,0 +1,14 @@
+{
+  "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
+  "vertex": "lhweaponstrengthen:powder_rim_screen",
+  "fragment": "lhweaponstrengthen:powder_rim",
+  "attributes": ["Position"],
+  "samplers": [{"name": "Sampler0"}, {"name": "Sampler1"}, {"name": "Sampler2"}, {"name": "Sampler3"}],
+  "uniforms": [
+    {"name": "Crop", "type": "int", "count": 4, "values": [0]},
+    {"name": "SearchRadius", "type": "int", "count": 1, "values": [1]},
+    {"name": "Reach", "type": "float", "count": 1, "values": [1]},
+    {"name": "SurfaceTint", "type": "float", "count": 1, "values": [0]},
+    {"name": "Tint", "type": "float", "count": 4, "values": [1]}
+  ]
+}

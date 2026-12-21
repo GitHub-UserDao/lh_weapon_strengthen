@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["###", "###", "###"],
+  "key": {
+    "#": { "item": "lhweaponstrengthen:meteorite_disk" }
+  },
+  "result": {
+    "item": "lhweaponstrengthen:meteorite_core",
+    "count": 1
+  }
+}

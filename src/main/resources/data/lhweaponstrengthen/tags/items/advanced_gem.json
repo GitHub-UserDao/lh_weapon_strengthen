@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lhweaponstrengthen:lightning_gem",
+    "lhweaponstrengthen:dark_gem",
+    "lhweaponstrengthen:holy_gem",
+    "lhweaponstrengthen:soul_gem"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["##", "##"],
+  "key": {
+    "#": {
+      "item": "lhweaponstrengthen:meteoric_iron_big_fragment"
+    }
+  },
+  "result": {
+    "item": "lhweaponstrengthen:meteoric_iron_gravel",
+    "count": 1
+  }
+}

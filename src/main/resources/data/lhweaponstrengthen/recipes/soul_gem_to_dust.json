@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "lhweaponstrengthen:soul_gem" }
+  ],
+  "result": {
+    "item": "lhweaponstrengthen:soul_dust",
+    "count": 9
+  }
+}

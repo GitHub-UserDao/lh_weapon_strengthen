@@ -1,0 +1,210 @@
+[
+  {
+    "lv": 1,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.01,
+    "ars_spell_damage": 0.1,
+    "extra_attributes": []
+  },
+  {
+    "lv": 2,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.01,
+    "ars_spell_damage": 0.1,
+    "extra_attributes": []
+  },
+  {
+    "lv": 3,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.01,
+    "ars_spell_damage": 0.1,
+    "extra_attributes": []
+  },
+  {
+    "lv": 4,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.01,
+    "ars_spell_damage": 0.1,
+    "extra_attributes": []
+  },
+  {
+    "lv": 5,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.014,
+    "ars_spell_damage": 0.14,
+    "extra_attributes": []
+  },
+  {
+    "lv": 6,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.014,
+    "ars_spell_damage": 0.14,
+    "extra_attributes": []
+  },
+  {
+    "lv": 7,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.014,
+    "ars_spell_damage": 0.14,
+    "extra_attributes": []
+  },
+  {
+    "lv": 8,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.014,
+    "ars_spell_damage": 0.14,
+    "extra_attributes": []
+  },
+  {
+    "lv": 9,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.018,
+    "ars_spell_damage": 0.18,
+    "extra_attributes": []
+  },
+  {
+    "lv": 10,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.018,
+    "ars_spell_damage": 0.18,
+    "extra_attributes": [
+      {
+        "attribute_id": "irons_spellbooks:spell_power",
+        "operation": "multiply_total",
+        "value": 0.05
+      },
+      {
+        "attribute_id": "ars_nouveau:ars_nouveau.perk.spell_damage",
+        "operation": "addition",
+        "value": 0.5
+      }
+    ]
+  },
+  {
+    "lv": 11,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.018,
+    "ars_spell_damage": 0.18,
+    "extra_attributes": []
+  },
+  {
+    "lv": 12,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.018,
+    "ars_spell_damage": 0.18,
+    "extra_attributes": []
+  },
+  {
+    "lv": 13,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.02,
+    "ars_spell_damage": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 14,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.02,
+    "ars_spell_damage": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 15,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.02,
+    "ars_spell_damage": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 16,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.02,
+    "ars_spell_damage": 0.2,
+    "extra_attributes": []
+  },
+  {
+    "lv": 17,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.024,
+    "ars_spell_damage": 0.24,
+    "extra_attributes": []
+  },
+  {
+    "lv": 18,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.024,
+    "ars_spell_damage": 0.24,
+    "extra_attributes": []
+  },
+  {
+    "lv": 19,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.024,
+    "ars_spell_damage": 0.24,
+    "extra_attributes": []
+  },
+  {
+    "lv": 20,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.024,
+    "ars_spell_damage": 0.24,
+    "extra_attributes": [
+      {
+        "attribute_id": "irons_spellbooks:spell_power",
+        "operation": "multiply_total",
+        "value": 0.1
+      },
+      {
+        "attribute_id": "ars_nouveau:ars_nouveau.perk.spell_damage",
+        "operation": "addition",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "lv": 21,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.028,
+    "ars_spell_damage": 0.28,
+    "extra_attributes": []
+  },
+  {
+    "lv": 22,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.028,
+    "ars_spell_damage": 0.28,
+    "extra_attributes": []
+  },
+  {
+    "lv": 23,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.028,
+    "ars_spell_damage": 0.28,
+    "extra_attributes": []
+  },
+  {
+    "lv": 24,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.028,
+    "ars_spell_damage": 0.28,
+    "extra_attributes": []
+  },
+  {
+    "lv": 25,
+    "durability_bonus": 0.16,
+    "magic_damage": 0.044,
+    "ars_spell_damage": 0.44,
+    "extra_attributes": [
+      {
+        "attribute_id": "irons_spellbooks:spell_power",
+        "operation": "multiply_total",
+        "value": 0.15
+      },
+      {
+        "attribute_id": "ars_nouveau:ars_nouveau.perk.spell_damage",
+        "operation": "addition",
+        "value": 1.5
+      }
+    ]
+  }
+]

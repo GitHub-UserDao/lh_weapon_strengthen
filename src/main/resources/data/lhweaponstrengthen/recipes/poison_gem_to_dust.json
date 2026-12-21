@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "lhweaponstrengthen:poison_gem" }
+  ],
+  "result": {
+    "item": "lhweaponstrengthen:poison_dust",
+    "count": 9
+  }
+}
