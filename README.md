@@ -1,21 +1,3 @@
-# LH Weapon Strengthen
-
-模组 ID 为 `lhweaponstrengthen`。可独立开发和运行。包含强化台、重锤、强化和质变、粉末、异常、属性及附加效果、描边兼容、粒子和技能按键。无需安装 LH Miracle Road、Curios 或 Epic Fight。
-
-## 本地开发
-
-Minecraft 1.20.1，Forge 47.2.20，JDK 17。两个 Git 仓库在同一目录下，分支均为 `1.20.1`。升级时在两边分别创建对应版本的分支，切回旧版也要分别切换。
-
-在本仓库根目录用 PowerShell 执行。开发运行与配置保存在当前项目的 `run` 中。
-
-```powershell
-.\gradlew.bat runClient
-.\gradlew.bat runGameTestServer
-.\gradlew.bat build
-```
-
-GameTest 使用默认配置。发布包在各自的 `build/libs`。先用新存档和新配置测试，旧版的物品、方块、属性等有部分已经换了命名空间，尚未提供旧存档迁移。请勿与原来的单体版同时安装。
-
 ## 配置入口
 
 管理员执行 `/lh_weapon_strengthen config` 打开模组选择页。前置使用 `config/lhweaponstrengthen/` 和同名前缀的 common、client TOML。强化配置在 `normal_strengthen`，武器识别在 `strengthen/weapon_types.json`。默认模板位于 `src/main/resources/defaults/lhweaponstrengthen/`。
