@@ -365,9 +365,7 @@ public class AttributeGem {
             if (target.getMobType() == MobType.UNDEAD) damage += amount * 0.5F;
         }else if (damageSource.is(SpellDamageTypes.SOUL_MAGIC)){
             if (source instanceof ServerPlayer player){
-                long soulCount = PodiumApi.currency().balance(player);
-                float bonus = soulCount * config.SOUL_PLAYER_BONUS_PER_SOUL.get().floatValue();
-                damage += amount * bonus;
+                damage += amount * (float) CombatHooks.soulDamageBonus(player);
             }else {
                 int hp = (int) LHWeaponStrengthenTool.getAttributeValue(target.getAttribute(Attributes.MAX_HEALTH));
                 int atk = (int) LHWeaponStrengthenTool.getAttributeValue(target.getAttribute(Attributes.ATTACK_DAMAGE));
@@ -376,7 +374,7 @@ public class AttributeGem {
                 int buff = (int) target.getActiveEffects().stream().map(MobEffectInstance::getEffect).filter(MobEffect::isBeneficial).count();
                 int entityDroppedXp = target.getExperienceReward();
                 entityDroppedXp = Math.max(entityDroppedXp,15);
-                int expValue = LHWeaponStrengthenTool.evaluateSoulReward(entityDroppedXp, hp, atk, arm, atou, buff);
+                int expValue = CombatHooks.soulDamageScore(entityDroppedXp, hp, atk, arm, atou, buff);
                 float bonus = expValue * config.SOUL_NON_PLAYER_BONUS_PER_SOUL.get().floatValue();
                 damage += amount * Math.min(bonus, config.SOUL_NON_PLAYER_BONUS_CAP.get().floatValue());
             }

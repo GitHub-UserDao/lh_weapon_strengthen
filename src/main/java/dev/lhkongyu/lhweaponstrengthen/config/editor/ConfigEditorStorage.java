@@ -48,7 +48,7 @@ final class ConfigEditorStorage {
     private static final Path TROPHIES = Path.of("trophy");
     private static final Path COMMON = Path.of(ForgeTomlConfigEditor.COMMON_FILE);
     private static final Path CLIENT = Path.of(ForgeTomlConfigEditor.CLIENT_FILE);
-    private static final List<String> STRENGTHEN_KEYS = List.of("weapon", "ranged_weapon", "magic_staffs", "tool", "armor", "soul_costs");
+    private static final List<String> STRENGTHEN_KEYS = List.of("weapon", "ranged_weapon", "magic_staffs", "tool", "armor", "soul_costs", "experience_costs");
     private static final List<String> WEAPON_TYPE_KEYS = List.of("melee", "ranged", "magic_staff");
     private static final List<String> TROPHY_KEYS = List.of("common", "exquisite", "rare", "epic", "legend");
     private static final Pattern OCCUPATION_ID = Pattern.compile("[a-zA-Z0-9_-][a-zA-Z0-9_.-]*");
@@ -179,7 +179,7 @@ final class ConfigEditorStorage {
     private static JsonArray editorArray(Map<Path, byte[]> files, Path directory, String key) throws IOException {
         Path file = directory.resolve(key + ".json");
         JsonArray rows = array(parse(files, file), file);
-        if (directory.equals(STRENGTHEN) && !"soul_costs".equals(key)) {
+        if (directory.equals(STRENGTHEN) && !"soul_costs".equals(key) && !"experience_costs".equals(key)) {
             for (JsonElement element : rows) {
                 if ("magic_staffs".equals(key) && element instanceof JsonObject row
                         && (!row.has("ars_spell_damage") || row.get("ars_spell_damage").isJsonNull())

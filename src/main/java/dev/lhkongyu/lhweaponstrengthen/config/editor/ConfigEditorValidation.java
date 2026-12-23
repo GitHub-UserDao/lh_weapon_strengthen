@@ -17,6 +17,7 @@ final class ConfigEditorValidation {
     static final List<String> TROPHY_TYPES = List.of("common", "exquisite", "rare", "epic", "legend");
     static final Map<String, List<String>> STRENGTHEN_FIELDS = Map.of(
             "soul_costs", List.of(),
+            "experience_costs", List.of(),
             "weapon", List.of("attack", "attack_speed"),
             "ranged_weapon", List.of("ranged_attack"),
             "magic_staffs", List.of("magic_damage", "ars_spell_damage"),
@@ -52,6 +53,10 @@ final class ConfigEditorValidation {
             for (JsonElement entry : levels) {
                 JsonObject level = object(entry, key + " level");
                 require(seen.add(integer(level, "lv", 1, MAX_LEVEL)), key + ": duplicate level");
+                if ("experience_costs".equals(key)) {
+                    integer(level, "levels", 0, Integer.MAX_VALUE);
+                    continue;
+                }
                 if ("soul_costs".equals(key)) {
                     integer(level, "souls", 0, Integer.MAX_VALUE);
                     continue;

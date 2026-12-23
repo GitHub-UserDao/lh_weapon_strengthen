@@ -60,9 +60,9 @@ public class ItemsRegistry {
     public static final RegistryObject<Item> BLACK_FLAME_DUST = registerDust("black_flame_dust", DustInfusion.Type.BLACK_FLAME);
 
 // 武器
-    public static final RegistryObject<Item> HAMMER_IRON = ITEMS.register("hammer_iron", () -> new HeavyHammerItem(ModTiers.HAMMER_IRON, 8, -3.4F, Profile.IRON, new Item.Properties()));
-    public static final RegistryObject<Item> HAMMER_NETHERITE = ITEMS.register("hammer_netherite", () -> new HeavyHammerItem(ModTiers.HAMMER_NETHERITE, 9, -3.3F, Profile.NETHERITE, new Item.Properties()));
-    public static final RegistryObject<Item> HAMMER_ANCIENT = ITEMS.register("hammer_ancient", () -> new HeavyHammerItem(ModTiers.HAMMER_ANCIENT, 9, -3.2F, Profile.ANCIENT, new Item.Properties()));
+    public static final RegistryObject<Item> HAMMER_IRON = ITEMS.register("hammer_iron", () -> new HeavyHammerItem(ModTiers.HAMMER_IRON, 9, -3.4F, Profile.IRON, new Item.Properties()));
+    public static final RegistryObject<Item> HAMMER_NETHERITE = ITEMS.register("hammer_netherite", () -> new HeavyHammerItem(ModTiers.HAMMER_NETHERITE, 10, -3.3F, Profile.NETHERITE, new Item.Properties()));
+    public static final RegistryObject<Item> HAMMER_ANCIENT = ITEMS.register("hammer_ancient", () -> new HeavyHammerItem(ModTiers.HAMMER_ANCIENT, 10, -3.2F, Profile.ANCIENT, new Item.Properties()));
     public static final RegistryObject<Item> ANCIENT_CORE = ITEMS.register("ancient_core", () -> new CommonItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     private static RegistryObject<Item> registerDust(String id, DustInfusion.Type type) {

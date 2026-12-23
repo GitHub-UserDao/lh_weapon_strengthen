@@ -29,7 +29,7 @@ public final class ModPickerScreen extends Screen {
         int top = (height-Math.min(count,mods.size())*25)/2;
         for (int i=page*count;i<Math.min((page+1)*count,mods.size());i++) {
             var entry=mods.get(i);
-            addRenderableWidget(Button.builder(Component.literal(entry.getValue()),
+            addRenderableWidget(Button.builder(Component.translatableWithFallback(entry.getValue(), entry.getValue()),
                     b -> ConfigModules.select(entry.getKey())).bounds(left,top+(i%count)*25,w,20).build());
         }
         if (pages>1) {

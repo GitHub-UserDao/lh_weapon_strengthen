@@ -34,10 +34,12 @@ public class StrengthenConfig {
     private static final Type MAGIC = new TypeToken<List<ItemMagicStaff>>(){}.getType();
 
     private static final Type COSTS = new TypeToken<List<SoulCost>>(){}.getType();
+    private static final Type XP_COSTS = new TypeToken<List<ExperienceCost>>(){}.getType();
     private static volatile Tables server = tables(
             defaults("weapon.json", WEAPONS), defaults("tool.json", TOOLS),
             defaults("ranged_weapon.json", RANGED), defaults("armor.json", ARMOR),
-            defaults("magic_staffs.json", MAGIC), defaults("soul_costs.json", COSTS));
+            defaults("magic_staffs.json", MAGIC), defaults("soul_costs.json", COSTS),
+                defaults("experience_costs.json", XP_COSTS));
     private static volatile Tables client;
 
     public static void load() {
@@ -56,7 +58,8 @@ public class StrengthenConfig {
                     loadFile("ranged_weapon.json", RANGED),
                     loadFile("armor.json", ARMOR),
                     loadFile("magic_staffs.json", MAGIC),
-                    loadFile("soul_costs.json", COSTS));
+                    loadFile("soul_costs.json", COSTS),
+                loadFile("experience_costs.json", XP_COSTS));
     }
 
     public static JsonObject snapshot() {
@@ -69,17 +72,29 @@ public class StrengthenConfig {
         json.add("armor", GSON.toJsonTree(List.copyOf(data.armor().values()), ARMOR));
         json.add("magic_staffs", GSON.toJsonTree(List.copyOf(data.magic().values()), MAGIC));
         json.add("soul_costs", GSON.toJsonTree(List.copyOf(data.costs().values()), COSTS));
+        json.add("experience_costs", GSON.toJsonTree(List.copyOf(data.experience().values()), XP_COSTS));
+        json.addProperty("auto_switch_souls", autoSwitchSouls());
         return json;
     }
 
+    private static volatile Boolean syncedAutoSwitch;
+
+    public static boolean autoSwitchSouls() {
+        Boolean synced = syncedAutoSwitch;
+        if (EffectiveSide.get().isClient() && synced != null) return synced;
+        return dev.lhkongyu.lhweaponstrengthen.config.LHWeaponStrengthenConfig.COMMON.AUTO_SWITCH_SOULS.get();
+    }
+
     public static void setClientSnapshot(JsonObject json) {
+        syncedAutoSwitch = json == null ? null : json.get("auto_switch_souls").getAsBoolean();
         client = json == null ? null : tables(
                 GSON.fromJson(json.get("weapon"), WEAPONS),
                 GSON.fromJson(json.get("tool"), TOOLS),
                 GSON.fromJson(json.get("ranged_weapon"), RANGED),
                 GSON.fromJson(json.get("armor"), ARMOR),
                 GSON.fromJson(json.get("magic_staffs"), MAGIC),
-                GSON.fromJson(json.get("soul_costs"), COSTS));
+                GSON.fromJson(json.get("soul_costs"), COSTS),
+                GSON.fromJson(json.get("experience_costs"), XP_COSTS));
     }
 
     private static Tables current() {
@@ -88,11 +103,13 @@ public class StrengthenConfig {
     }
 
     private static Tables tables(List<ItemWeapons> weapons, List<ItemTool> tools, List<ItemRangedWeapons> ranged,
-                                 List<ItemArmor> armor, List<ItemMagicStaff> magic, List<SoulCost> costs) {
+                                 List<ItemArmor> armor, List<ItemMagicStaff> magic, List<SoulCost> costs,
+                                 List<ExperienceCost> experience) {
+        if (experience.stream().anyMatch(row -> row.levels() < 0)) throw new IllegalArgumentException("Negative XP cost");
         if (costs.stream().anyMatch(row -> row.souls() < 0)) throw new IllegalArgumentException("Negative soul cost");
         return new Tables(index(weapons, ItemWeapons::getLv), index(tools, ItemTool::getLv),
                 index(ranged, ItemRangedWeapons::getLv), index(armor, ItemArmor::getLv),
-                index(magic, ItemMagicStaff::getLv), index(costs, SoulCost::lv));
+                index(magic, ItemMagicStaff::getLv), index(costs, SoulCost::lv), index(experience, ExperienceCost::lv));
     }
 
     private static <T> Map<Integer, T> index(List<T> entries, ToIntFunction<T> level) {
@@ -112,7 +129,14 @@ public class StrengthenConfig {
 
     private record Tables(Map<Integer, ItemWeapons> weapons, Map<Integer, ItemTool> tools,
                           Map<Integer, ItemRangedWeapons> ranged, Map<Integer, ItemArmor> armor,
-                          Map<Integer, ItemMagicStaff> magic, Map<Integer, SoulCost> costs) {}
+                          Map<Integer, ItemMagicStaff> magic, Map<Integer, SoulCost> costs,
+                          Map<Integer, ExperienceCost> experience) {}
+
+    private record ExperienceCost(int lv, int levels) {}
+
+    public static int experienceCost(int targetLevel) {
+        return current().experience().get(targetLevel).levels();
+    }
 
     private record SoulCost(int lv, int souls) {}
 

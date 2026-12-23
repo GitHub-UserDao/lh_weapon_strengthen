@@ -5,7 +5,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.lhkongyu.lhweaponstrengthen.LHWeaponStrengthen;
 import dev.lhkongyu.lhweaponstrengthen.attributes.LHWeaponStrengthenAttributes;
-import dev.lhkongyu.lhweaponstrengthen.config.LHWeaponStrengthenConfig;
 import dev.lhkongyu.lhweaponstrengthen.config.strengthen.WeaponTypeConfig;
 import dev.lhkongyu.lhweaponstrengthen.generator.SpellDamageTypes;
 import dev.lhkongyu.lhweaponstrengthen.items.gem.AttributeGem;
@@ -302,15 +301,6 @@ public class LHWeaponStrengthenTool {
         formula = formula.replaceAll("atou", String.valueOf(atou));
         formula = formula.replaceAll("buff", String.valueOf(buff));
         return MathCalculatorUtil.getCalculatorInt(formula);
-    }
-
-    public static int evaluateSoulReward(int exp, int hp, int atk, int arm, int atou, int buff) {
-        var formula = LHWeaponStrengthenConfig.COMMON.EXPERIENCE_ACQUISITION_FORMULA;
-        try {
-            return evaluateFormula(formula.get(), exp, hp, atk, arm, atou, buff);
-        } catch (RuntimeException | StackOverflowError invalid) {
-            return evaluateFormula(formula.getDefault(), exp, hp, atk, arm, atou, buff);
-        }
     }
 
     /**

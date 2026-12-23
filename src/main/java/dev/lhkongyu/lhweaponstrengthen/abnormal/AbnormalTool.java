@@ -43,7 +43,7 @@ public class AbnormalTool {
     public static final double DEFAULT_POISON_MAX_HEALTH_FACTOR = 0.005;
 
     public static final double DEFAULT_SAKURA_SLASH_BASE_DAMAGE_PER_PULSE = 0.5;
-    public static final double DEFAULT_SAKURA_SLASH_ATTACK_DAMAGE_FACTOR = 0.06;
+    public static final double DEFAULT_SAKURA_SLASH_ATTACK_DAMAGE_FACTOR = 0.15;
 
     public static final double DEFAULT_BLACK_FLAME_BASE_DAMAGE_PER_PULSE = 0.15;
     public static final double DEFAULT_BLACK_FLAME_MAX_HEALTH_FACTOR = 0.0015;

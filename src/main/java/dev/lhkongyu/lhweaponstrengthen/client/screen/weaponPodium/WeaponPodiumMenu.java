@@ -112,18 +112,21 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
     private WeaponPodiumError error = WeaponPodiumError.NONE;
 
     private int costUnits = 0;
+    private PodiumApi.Currency payment = PodiumApi.currency();
+
+    public PodiumApi.Currency payment() { return payment; }
 
     public WeaponPodiumError getError() {
         return error;
     }
 
     public int getDisplayCost() {
-        return PodiumApi.currency().price(costUnits);
+        return payment.price(costUnits);
     }
 
     @Override
     protected boolean mayPickup(Player pPlayer, boolean pHasStack) {
-        return pHasStack && !GemTool.cannotAfford(pPlayer, costUnits);
+        return pHasStack && payment.canPay(pPlayer, costUnits);
     }
 
     @Override
@@ -147,8 +150,8 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
         ItemStack hammer = inputSlots.getItem(2);
         hammer.hurtAndBreak(200, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
 
-        if (costUnits > 0){
-            GemTool.payCost(player,costUnits);
+        if (costUnits > 0 && player instanceof net.minecraft.server.level.ServerPlayer server) {
+            payment.pay(server, costUnits);
         }
 
         this.access.execute((level, pos) -> {
@@ -179,6 +182,7 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
         ItemStack hammerItemStack = inputSlots.getItem(2);
         error = WeaponPodiumError.NONE;
         costUnits = 0;
+        payment = PodiumApi.currency();
         if (baseItemStack.isEmpty() || gemItemStack.isEmpty() || hammerItemStack.isEmpty()){
             resultSlots.setItem(0, ItemStack.EMPTY);
             return;
@@ -236,8 +240,9 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
                 return;
             }
 
-            costUnits = GemTool.getStrengthenGemSoulCount(strengthenLV);
-            if (GemTool.cannotAfford(player,costUnits)){
+            payment = PodiumApi.upgradeCurrency();
+            costUnits = PodiumApi.upgradeCost(payment, strengthenLV + 1);
+            if (!payment.canPay(player, costUnits)){
                 error = WeaponPodiumError.SOUL_NOT_SUFFICIENT;
                 resultSlots.setItem(0, ItemStack.EMPTY);
                 return;
@@ -260,8 +265,9 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
                 return;
             }
 
+            payment = PodiumApi.infusionCurrency();
             costUnits = GemTool.getAttributeGemSoulCount(gemItemStack);
-            if (GemTool.cannotAfford(player,costUnits)){
+            if (!payment.canPay(player, costUnits)){
                 error = WeaponPodiumError.SOUL_NOT_SUFFICIENT;
                 resultSlots.setItem(0, ItemStack.EMPTY);
                 return;
@@ -277,7 +283,7 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
             }
 
             costUnits = 5000;
-            if (GemTool.cannotAfford(player,costUnits)){
+            if (!payment.canPay(player, costUnits)){
                 error = WeaponPodiumError.SOUL_NOT_SUFFICIENT;
                 resultSlots.setItem(0, ItemStack.EMPTY);
                 return;
@@ -301,7 +307,7 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
                 return;
             }
             costUnits = Math.max(0, process.cost(base));
-            if (GemTool.cannotAfford(player, costUnits)) {
+            if (!payment.canPay(player, costUnits)) {
                 rejectStone(WeaponPodiumError.SOUL_NOT_SUFFICIENT);
                 return;
             }
@@ -327,8 +333,9 @@ public class WeaponPodiumMenu extends ItemCombinerMenu {
         ItemStack cleaned = base.copyWithCount(1);
         if (hasBonus) PodiumApi.clean(cleaned);
         if (removableInfusion) cleaned.getOrCreateTagElement("lh_gem").remove("type");
+        payment = PodiumApi.infusionCurrency();
         costUnits = GemTool.getAttributeGemSoulCount(stone);
-        if (GemTool.cannotAfford(player, costUnits)) {
+        if (!payment.canPay(player, costUnits)) {
             rejectStone(WeaponPodiumError.SOUL_NOT_SUFFICIENT);
             return;
         }

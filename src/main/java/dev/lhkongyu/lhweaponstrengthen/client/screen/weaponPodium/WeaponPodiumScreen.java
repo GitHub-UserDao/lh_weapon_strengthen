@@ -1,6 +1,5 @@
 package dev.lhkongyu.lhweaponstrengthen.client.screen.weaponPodium;
 
-import dev.lhkongyu.lhweaponstrengthen.api.*;
 
 import dev.lhkongyu.lhweaponstrengthen.LHWeaponStrengthen;
 import net.minecraft.client.gui.GuiGraphics;
@@ -103,7 +102,14 @@ public class WeaponPodiumScreen extends ItemCombinerScreen<WeaponPodiumMenu> {
 //        super.renderLabels(guiGraphics, mouseX, mouseY);
         guiGraphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 4210752, false);
 
-        guiGraphics.drawString(this.font,PodiumApi.currency().display(menu.getDisplayCost()),112,24,4210752, false);
+        // 与本次结算使用同一货币，兼容逐级强化、质变和砥石。
+        var payment = menu.payment();
+        if (payment.usesExperienceLevels()) {
+            guiGraphics.blit(TEXTURE, 104, 24, 182, 64, 8, 8);
+        } else {
+            guiGraphics.blit(TEXTURE, 104, 24, 176, 64, 5, 7);
+        }
+        guiGraphics.drawString(this.font, payment.display(menu.getDisplayCost()), 112, 24, 4210752, false);
 
         Component msg = null;  // 使用 Component 类型
         switch (menu.getError()) {
@@ -114,7 +120,7 @@ public class WeaponPodiumScreen extends ItemCombinerScreen<WeaponPodiumMenu> {
             case NOT_STRENGTHEN -> msg = Component.translatable("tooltip.lhweaponstrengthen.weapon_podium.not_strengthen");
             case NOT_METAMORPHOSIS -> msg = Component.translatable("tooltip.lhweaponstrengthen.weapon_podium.not_metamorphosis");
             case REPEAT_METAMORPHOSIS -> msg = Component.translatable("tooltip.lhweaponstrengthen.weapon_podium.repeat_metamorphosis");
-            case SOUL_NOT_SUFFICIENT -> msg = PodiumApi.currency().insufficient();
+            case SOUL_NOT_SUFFICIENT -> msg = menu.payment().insufficient();
             case HAMMER_NETHERITE -> msg = Component.translatable("tooltip.lhweaponstrengthen.weapon_podium.hammer_netherite");
             case HAS_OCCUPATION_BONUS -> msg = Component.translatable("tooltip.lhweaponstrengthen.weapon_podium.has_occupation_bonus");
             case NOTHING_TO_CLEAR -> msg = Component.translatable("tooltip.lhweaponstrengthen.weapon_podium.nothing_to_clear");

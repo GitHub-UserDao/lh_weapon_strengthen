@@ -316,6 +316,8 @@ final class ConfigEditorPages {
             case "armor" -> local("护甲", "Armor");
             case "extra_attributes" -> local("阶段额外属性（达到本级后累加）", "Milestone attributes (cumulative)");
             case "lv" -> local("强化等级", "Upgrade level");
+            case "experience_costs" -> local("逐级经验消耗", "Experience costs per level");
+            case "levels" -> local("升至本级所需经验等级", "Experience levels required");
             case "soul_costs" -> local("逐级灵魂消耗", "Soul costs per level");
             case "souls" -> local("升至本级所需灵魂", "Souls to reach this level");
             case "durability_bonus" -> local("本级增加的原耐久比例", "Base durability bonus per level");
@@ -398,8 +400,6 @@ final class ConfigEditorPages {
             case "punishment_normal" -> local("普通负重移速修正", "Normal load speed modifier");
             case "punishment_biased_weight" -> local("偏重负重移速修正", "Heavy load speed modifier");
             case "punishment_overweight" -> local("超重移速修正", "Overweight speed modifier");
-            case "empirical_calculation_formula" -> local("升级消耗公式", "Level-up cost formula");
-            case "experience_acquisition_formula" -> local("击杀灵魂获取公式", "Kill soul gain formula");
             case "soul_loss_count" -> local("死亡时灵魂保留比例", "Souls retained on death");
             case "is_skill_points_restrict" -> local("装备属性需求惩罚", "Equipment requirement penalties");
             case "attribute_max_level" -> local("默认属性等级上限", "Default attribute level cap");

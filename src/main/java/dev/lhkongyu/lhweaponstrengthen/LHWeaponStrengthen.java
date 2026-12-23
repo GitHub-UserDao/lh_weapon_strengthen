@@ -48,7 +48,7 @@ public class LHWeaponStrengthen
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, LHWeaponStrengthenConfig.COMMON_SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, LHWeaponStrengthenConfig.CLIENT_SPEC);
         PlayerChannel.register();
-        ConfigModules.register(MODID, "LH Weapon Strengthen", dev.lhkongyu.lhweaponstrengthen.config.editor.ConfigEditorService::open);
+        ConfigModules.register(MODID, "itemGroup.lhweaponstrengthen.items", dev.lhkongyu.lhweaponstrengthen.config.editor.ConfigEditorService::open);
         AbnormalNetwork.register();
         LHWeaponStrengthenAttributes.register();
 

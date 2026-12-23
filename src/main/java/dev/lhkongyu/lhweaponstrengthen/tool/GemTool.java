@@ -1,8 +1,6 @@
 package dev.lhkongyu.lhweaponstrengthen.tool;
 
-import dev.lhkongyu.lhweaponstrengthen.api.*;
 
-import dev.lhkongyu.lhweaponstrengthen.config.strengthen.StrengthenConfig;
 import dev.lhkongyu.lhweaponstrengthen.items.dust.DustInfusion;
 import dev.lhkongyu.lhweaponstrengthen.items.sword.HeavyHammerItem;
 import dev.lhkongyu.lhweaponstrengthen.registry.ItemsRegistry;
@@ -10,8 +8,6 @@ import dev.lhkongyu.lhweaponstrengthen.registry.TagsRegistry;
 import dev.lhkongyu.lhweaponstrengthen.renderType.ItemOutlineColor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -76,14 +72,4 @@ public class GemTool {
         else return 5000;
     }
 
-    public static int getStrengthenGemSoulCount(int strengthenLV){
-        return StrengthenConfig.soulCost(strengthenLV + 1);
-    }
-
-    public static boolean cannotAfford(Player player,int soulCount){
-        return !PodiumApi.currency().canPay(player, soulCount);
-    }
-    public static void payCost(Player player,int soulCount){
-        if (player instanceof ServerPlayer server) PodiumApi.currency().pay(server, soulCount);
-    }
 }

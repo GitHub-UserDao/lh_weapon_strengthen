@@ -53,6 +53,7 @@ public class LHWeaponStrengthenConfig {
 
     public static class Common {
 
+        public final ForgeConfigSpec.BooleanValue AUTO_SWITCH_SOULS;
         public final ForgeConfigSpec.BooleanValue ENABLE_BLADE_TRAIL_PARTICLES;
         public final ForgeConfigSpec.BooleanValue ENABLE_WEAPON_COATING_PARTICLES;
         public final ForgeConfigSpec.BooleanValue ENABLE_LOOT_EQUIPMENT_UPGRADES;
@@ -73,7 +74,6 @@ public class LHWeaponStrengthenConfig {
         public final ForgeConfigSpec.IntValue MOB_STRENGTHEN_MIN;
         public final ForgeConfigSpec.IntValue MOB_STRENGTHEN_MAX;
 
-        public final ForgeConfigSpec.ConfigValue<String> EXPERIENCE_ACQUISITION_FORMULA;
 
 //        public final ForgeConfigSpec.DoubleValue EMPIRICAL_BASE_MULTIPLIER;
 
@@ -113,17 +113,19 @@ public class LHWeaponStrengthenConfig {
         public final ForgeConfigSpec.DoubleValue LIGHTNING_ARMOR_BONUS_PER_POINT;
         public final ForgeConfigSpec.DoubleValue LIGHTNING_ARMOR_BONUS_CAP;
         public final ForgeConfigSpec.DoubleValue DARK_CURRENT_HEALTH_BONUS_FACTOR;
+        public final ForgeConfigSpec.DoubleValue SOUL_PLAYER_BONUS_PER_LEVEL;
         public final ForgeConfigSpec.DoubleValue SOUL_PLAYER_BONUS_PER_SOUL;
         public final ForgeConfigSpec.DoubleValue SOUL_NON_PLAYER_BONUS_PER_SOUL;
         public final ForgeConfigSpec.DoubleValue SOUL_NON_PLAYER_BONUS_CAP;
 
         public Common(ForgeConfigSpec.Builder builder) {
             builder.push("base");
+            AUTO_SWITCH_SOULS = builder.comment("Use souls at the weapon podium when LH Miracle Road is installed. Disable to always use experience levels.")
+                    .define("auto_switch_souls", true);
             ENABLE_BLADE_TRAIL_PARTICLES = builder.comment("Show infusion particles along Epic Fight weapon trails.")
                     .define("enable_blade_trail_particles", true);
             ENABLE_WEAPON_COATING_PARTICLES = builder.comment("Show particles attached to held weapons with active powder coatings.")
                     .define("enable_weapon_coating_particles", true);
-            EXPERIENCE_ACQUISITION_FORMULA = builder.comment("experience acquisition formula").define("experience_acquisition_formula","(exp / 8 + max(hp,2) * 10) * (1 + atk * 0.15 + arm * 0.1 + atou * 0.15 + buff * 0.05)");
             builder.pop();
 
             builder.push("loot_equipment");
@@ -245,6 +247,8 @@ public class LHWeaponStrengthenConfig {
                     .defineInRange("lightning_armor_bonus_cap", 100.0, 0.0, Float.MAX_VALUE);
             DARK_CURRENT_HEALTH_BONUS_FACTOR = builder.comment("Fraction of the target's current health added to dark damage. 0.04 means four percent.")
                     .defineInRange("dark_current_health_bonus_factor", 0.025, 0.0, Float.MAX_VALUE);
+            SOUL_PLAYER_BONUS_PER_LEVEL = builder.comment("Extra soul damage per vanilla experience level without LH Miracle Road. 0.002 means 0.2% per level.")
+                    .defineInRange("soul_player_bonus_per_level", 0.002, 0.0, Float.MAX_VALUE);
             SOUL_PLAYER_BONUS_PER_SOUL = builder.comment("Extra soul damage as a fraction of base damage per soul held by the attacking player.")
                     .defineInRange("soul_player_bonus_per_soul", 0.0000002, 0.0, Float.MAX_VALUE);
             SOUL_NON_PLAYER_BONUS_PER_SOUL = builder.comment("Extra soul damage as a fraction of base damage per estimated soul reward of the target when the attacker is not a player.")

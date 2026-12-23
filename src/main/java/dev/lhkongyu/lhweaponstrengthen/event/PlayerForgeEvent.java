@@ -107,5 +107,6 @@ public class PlayerForgeEvent {
             }
         }
         CombatHooks.afterDefense(event);
+        CombatHooks.rewardSoulExperience(event);
     }
 }

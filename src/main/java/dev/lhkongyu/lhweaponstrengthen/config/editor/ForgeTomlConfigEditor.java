@@ -9,7 +9,6 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.lhkongyu.lhweaponstrengthen.config.LHWeaponStrengthenConfig;
-import dev.lhkongyu.lhweaponstrengthen.tool.LHWeaponStrengthenTool;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.ForgeConfigSpec.ValueSpec;
 import net.minecraftforge.fml.config.ConfigTracker;
@@ -91,9 +90,6 @@ public final class ForgeTomlConfigEditor {
         CommentedConfig config = read(original);
         JsonObject previous = snapshot(config);
         if (original != null && previous.equals(document)) return original;
-        if (this == COMMON) {
-            validateChangedFormulas(previous.getAsJsonObject("base"), document.getAsJsonObject("base"));
-        }
 
         for (Option option : options) {
             config.set(option.path(), value(document, option));
@@ -148,19 +144,6 @@ public final class ForgeTomlConfigEditor {
             }
         } catch (IOException | RuntimeException failure) {
             dev.lhkongyu.lhweaponstrengthen.LHWeaponStrengthen.LOGGER.warn("Could not migrate loot settings in {}", file, failure);
-        }
-    }
-
-    private static void validateChangedFormulas(JsonObject previous, JsonObject edited) {
-        for (String key : List.of("empirical_calculation_formula", "experience_acquisition_formula")) {
-            if (!previous.has(key) || previous.get(key).equals(edited.get(key))) continue;
-            String formula = edited.get(key).getAsString();
-            try {
-                if (key.equals("empirical_calculation_formula")) LHWeaponStrengthenTool.evaluateFormula(formula, 10);
-                else LHWeaponStrengthenTool.evaluateFormula(formula, 15, 20, 4, 2, 1, 1);
-            } catch (RuntimeException | StackOverflowError invalid) {
-                throw new IllegalArgumentException("Invalid formula: " + key, invalid);
-            }
         }
     }
 

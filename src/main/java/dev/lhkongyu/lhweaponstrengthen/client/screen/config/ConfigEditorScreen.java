@@ -79,7 +79,7 @@ public final class ConfigEditorScreen extends Screen {
     private int rowCount;
 
     private ConfigEditorScreen() {
-        super(Component.translatableWithFallback("lhweaponstrengthen.config_editor.title", "Config editor"));
+        super(Component.translatable("itemGroup.lhweaponstrengthen.items"));
         for (ConfigSection value : ConfigSection.values()) {
             if (value.enabled() && value != ConfigSection.OCCUPATION && value != ConfigSection.SHOW_GUI_ATTRIBUTE) pages.put(value, new Page());
         }
@@ -915,7 +915,7 @@ public final class ConfigEditorScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         panel(graphics, left, right, 8, height - 7);
-        graphics.drawString(font, words("Config editor", "配置编辑器"), left + 10, 17, GOLD, false);
+        graphics.drawString(font, title, left + 10, 17, GOLD, false);
         Page page = page();
         if (page.dirty) {
             graphics.drawString(font, words("Draft", "草稿"), right - 136, 17, WARNING, false);

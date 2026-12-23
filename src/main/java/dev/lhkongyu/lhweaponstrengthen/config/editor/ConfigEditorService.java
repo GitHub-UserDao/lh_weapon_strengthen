@@ -194,7 +194,7 @@ public final class ConfigEditorService {
                                       Map<ModifierKey, AttributeModifier> previousModifiers) {
         if (capturesEquipment(section)) refreshEquipment(player, previousModifiers);
         CoreSync.synchronization(player);
-        if (capturesEquipment(section) && player.containerMenu instanceof WeaponPodiumMenu podium) {
+        if ((capturesEquipment(section) || section == ConfigSection.COMMON) && player.containerMenu instanceof WeaponPodiumMenu podium) {
             podium.createResult();
             podium.broadcastChanges();
         }

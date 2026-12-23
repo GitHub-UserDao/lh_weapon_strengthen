@@ -29,6 +29,7 @@ public final class ConfigModules {
     private static final Map<String,Entry> MODULES = new java.util.concurrent.ConcurrentSkipListMap<>();
     private ConfigModules() {}
 
+    /** label 可传语言键或固定名称，由客户端按当前语言解析。 */
     public static void register(String modId, String label, Consumer<ServerPlayer> opener) {
         if (!modId.matches("[a-z][a-z0-9_]{1,63}") || label.isBlank() || label.length()>256)
             throw new IllegalArgumentException("Invalid configuration entry: "+modId);
